@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Uitklapbare Tijdlijn</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+    background: #fafafa;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .accordion-item {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: 1px 1px 6px rgba(0,0,0,0.05);
+  }
+  .accordion-header {
+    cursor: pointer;
+    padding: 15px 20px;
+    font-weight: bold;
+    background-color: #eaeaea;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .accordion-header:hover {
+    background-color: #d4d4d4;
+  }
+  .accordion-content {
+    display: none;
+    padding: 15px 20px;
+    line-height: 1.5;
+    border-top: 1px solid #ccc;
+  }
+  .accordion-content img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 4px;
+  }
+  .accordion-arrow {
+    font-weight: bold;
+    transition: transform 0.3s ease;
+  }
+  .accordion-arrow.open {
+    transform: rotate(90deg);
+  }
+</style>
+</head>
+<body>
+
+<h1>Uitklapbare Tijdlijn</h1>
+
+<div class="accordion-item">
+  <div class="accordion-header">
+    1880 - 1965. Jim-Crow wetten voor rassenscheiding en segregatie
+    <span class="accordion-arrow">&#9656;</span>
+  </div>
+  <div class="accordion-content">
+    <p>Zwarte mensen hadden, voornamelijk in het zuidelijke gedeelte van de Verenigde Staten, minder rechten dan witte mensen, bijv. kiesrechtontzegging, gescheiden scholen en publieke ruimtes zoals toiletten, restaurants, zitplaatsen openbaar vervoer en verbod op relaties en huwelijken tussen zwarte en witte mensen. Er waren in het zuidelijke gedeelte van Amerika minder zwarte dan witte mensen.</p>
+  </div>
+</div>
+
+<div class="accordion-item">
+  <div class="accordion-header">
+    1911. Rassenleer
+    <span class="accordion-arrow">&#9656;</span>
+  </div>
+  <div class="accordion-content">
+    <p>In 1911 werd de rassenleer officieel gepresenteerd op een wereldcongres, waarbij mensen werden ingedeeld in rassen met vermeende verschillen in waarde en intelligentie. Hierbij werd deze afbeelding gebruikt.</p>
+    <img src="rassenleer.png" alt="Rassenleer afbeelding 1911" />
+  </div>
+</div>
+
+<script>
+  const headers = document.querySelectorAll('.accordion-header');
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const arrow = header.querySelector('.accordion-arrow');
+      if (content.style.display === 'block') {
+        content.style.display = 'none';
+        arrow.classList.remove('open');
+      } else {
+        content.style.display = 'block';
+        arrow.classList.add('open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
